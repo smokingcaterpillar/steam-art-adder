@@ -1,0 +1,14 @@
+name: Build Windows exe
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steam_art_adder
+          path: target/release/steam_art_adder.exe
