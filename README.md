@@ -4,6 +4,17 @@ Programa para Windows que adiciona jogos de **fora da Steam** à sua biblioteca 
 
 Sem precisar baixar capa por capa e configurar tudo na mão.
 
+## Download
+
+1. Vá na aba **[Releases](../../releases)** deste repositório.
+2. Baixe o arquivo **`steam_art_adder v2.zip`**.
+3. Extraia o zip (botão direito, **Extrair tudo**). Dentro dele está o `steam_art_adder.exe`.
+4. Abra o `steam_art_adder.exe`. Não precisa instalar nada.
+
+**Requisitos:** Windows, Steam instalada (já aberta e com login feito pelo menos uma vez), internet e uma chave gratuita da API do SteamGridDB (veja abaixo).
+
+> **O Windows mostrou "O Windows protegeu seu computador"?** Isso acontece porque o programa não tem assinatura digital paga. Clique em **Mais informações** e depois em **Executar assim mesmo**. O código-fonte completo está neste repositório, então você pode conferir o que ele faz ou compilar você mesmo.
+
 ## O que ele faz
 
 - **Adiciona jogos à Steam:** arraste um `.exe` (ou uma pasta inteira) para a janela.
@@ -27,7 +38,14 @@ Para **remover** jogos, vá na aba **Na Steam (remover)**, marque os jogos e cli
 
 > A chave da API fica salva em `%APPDATA%\steam_art_adder\key.txt`. Também é possível usar a variável de ambiente `STEAMGRIDDB_KEY`.
 
-## Como compilar
+## Problemas comuns
+
+- **Os jogos não apareceram na Steam:** confira se a Steam foi fechada durante o processo (o programa faz isso com a sua confirmação) e abra-a de novo.
+- **"Chave da API inválida":** copie a chave de novo na página do SteamGridDB e cole no campo do topo.
+- **Achou o jogo errado ou ficou sem imagem:** use **Trocar jogo** para buscar pelo nome certo.
+- **Quer desfazer:** use a aba **Na Steam (remover)**, ou restaure o `shortcuts.vdf.bak` (na pasta `Steam\userdata\<id>\config`) renomeando-o para `shortcuts.vdf` com a Steam fechada.
+
+## Para desenvolvedores: como compilar
 
 Você precisa do [Rust](https://www.rust-lang.org/tools/install) instalado.
 
@@ -39,7 +57,7 @@ O executável fica em `target/release/steam_art_adder.exe`.
 
 Também existe um workflow do GitHub Actions (`.github/workflows/build.yml`) que compila o `.exe` automaticamente. Depois que ele rodar, o arquivo fica disponível na aba **Actions**, em **Artifacts**.
 
-## Como funciona (resumo)
+### Como funciona (resumo)
 
 - Os jogos de fora da Steam ficam no arquivo `shortcuts.vdf`, dentro da pasta da sua conta em `Steam\userdata\<id>\config`. O programa lê e grava esse arquivo (formato binário VDF).
 - As imagens são salvas na pasta `grid` ao lado dele, com o nome baseado no ID do atalho (calculado a partir do caminho do `.exe` e do nome do jogo), que é como a Steam encontra as imagens.
@@ -47,13 +65,11 @@ Também existe um workflow do GitHub Actions (`.github/workflows/build.yml`) que
 
 ## Avisos
 
-- A Steam precisa estar **fechada** para as mudanças serem salvas (o programa faz isso por você, com a sua confirmação).
-- Foi feito e testado pensando em **Windows**.
-- Se algo der errado, o backup `shortcuts.vdf.bak` fica na mesma pasta do `shortcuts.vdf`.
+- A Steam precisa estar **fechada** para as mudanças serem salvas.
+- Feito e testado pensando em **Windows**.
 - Este projeto não é afiliado à Valve, à Steam nem ao SteamGridDB.
+- O programa altera arquivos da Steam. O backup `shortcuts.vdf.bak` é criado a cada uso, mas use por sua conta e risco.
 
 ## Sobre o desenvolvimento
 
 Este programa foi feito com a ajuda do **Claude**, a IA da [Anthropic](https://www.anthropic.com). Eu defini o que queria, pedi cada função, testei no meu PC e fui pedindo as melhorias; o Claude escreveu o código (primeiro uma versão em Python, depois a versão em Rust, de terminal e por fim com janela) e foi corrigindo conforme os problemas apareciam.
-
-Se você for usar ou modificar o código, vale ler antes de rodar: ele mexe em arquivos da Steam, então é sempre bom manter o backup.
